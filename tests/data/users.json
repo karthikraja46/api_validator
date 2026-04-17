@@ -1,0 +1,7 @@
+[
+  { "id": 1,   "expected_status": 200, "description": "valid existing user" },
+  { "id": 2,   "expected_status": 200, "description": "another valid user" },
+  { "id": 9999,"expected_status": 404, "description": "non-existent user" },
+  { "id": 0,   "expected_status": 422, "description": "boundary: zero id" },
+  { "id": -1,  "expected_status": 422, "description": "boundary: negative id" }
+]

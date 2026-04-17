@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "email", "name", "created_at"],
+  "properties": {
+    "id":         { "type": "integer", "minimum": 1 },
+    "email":      { "type": "string", "format": "email", "maxLength": 254 },
+    "name":       { "type": "string", "minLength": 1, "maxLength": 200 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "is_active":  { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

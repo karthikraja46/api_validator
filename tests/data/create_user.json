@@ -1,0 +1,32 @@
+[
+  {
+    "description": "valid new user",
+    "payload": { "email": "newuser@example.com", "name": "New User" },
+    "expected_status": 201
+  },
+  {
+    "description": "missing email",
+    "payload": { "name": "No Email" },
+    "expected_status": 422
+  },
+  {
+    "description": "invalid email format",
+    "payload": { "email": "notanemail", "name": "Bad Email" },
+    "expected_status": 422
+  },
+  {
+    "description": "empty name",
+    "payload": { "email": "empty@name.com", "name": "" },
+    "expected_status": 422
+  },
+  {
+    "description": "name at max length (200 chars)",
+    "payload": { "email": "maxname@example.com", "name": "A" },
+    "expected_status": 201
+  },
+  {
+    "description": "SQL injection attempt",
+    "payload": { "email": "sql@test.com", "name": "'; DROP TABLE users; --" },
+    "expected_status": 422
+  }
+]
